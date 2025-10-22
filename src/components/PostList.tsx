@@ -15,7 +15,7 @@ const PostList: React.FC<Props> = ({ posts, onDelete }) => {
     <div className="container post-list">
       <h2>Danh sách bài viết</h2>
       <div className="posts-grid">
-        {posts.slice(0, 8).map((post) => (
+        {posts.map((post) => (
           <div key={post.id} className="post-card">
             <img src={post.thumbnail} alt={post.title} />
             <h3>{post.title}</h3>
@@ -31,6 +31,14 @@ const PostList: React.FC<Props> = ({ posts, onDelete }) => {
                 onClick={() => navigate(`/posts/${post.id}`)}
               >
                 Đọc thêm
+              </button>
+
+              <button
+                type="button"
+                className="btn-edit"
+                onClick={() => navigate(`/edit/${post.id}`)}
+              >
+                Chỉnh sửa
               </button>
 
               <button

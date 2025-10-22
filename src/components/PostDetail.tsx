@@ -35,7 +35,7 @@ const PostDetail: React.FC<Props> = ({ posts }) => {
         <Link to="/posts" className="btn">
           ⬅ Quay lại
         </Link>
-        <Link to={`/posts/edit/${post.id}`} className="btn-edit">
+        <Link to={`/edit/${post.id}`} className="btn-edit">
           Chỉnh sửa
         </Link>
       </div>

@@ -13,7 +13,7 @@ const Navbar: React.FC = () => {
         <NavLink to="/posts" className="nav-btn home-btn">
           Trang chủ
         </NavLink>
-        <NavLink to="/posts/new" className="nav-btn write-btn">
+        <NavLink to="/create" className="nav-btn write-btn">
           Viết bài
         </NavLink>
       </div>

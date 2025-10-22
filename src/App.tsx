@@ -92,12 +92,15 @@ const App: React.FC = () => {
   ]);
 
   const handleAddPost = (newPost: Post) => {
-    const newId = posts.length > 0 ? posts[posts.length - 1].id + 1 : 1;
-    setPosts([...posts, { ...newPost, id: newId }]);
+    setPosts([...posts, newPost]);
   };
 
   const handleDeletePost = (id: number) => {
     setPosts(posts.filter((p) => p.id !== id));
+  };
+
+  const handleUpdatePost = (updatedPost: Post) => {
+    setPosts(posts.map(post => post.id === updatedPost.id ? updatedPost : post));
   };
 
   return (
@@ -110,9 +113,10 @@ const App: React.FC = () => {
           element={<PostList posts={posts} onDelete={handleDeletePost} />}
         />
         <Route path="/posts/:id" element={<PostDetail posts={posts} />} />
+        <Route path="/create" element={<PostForm onSave={handleAddPost} />} />
         <Route
-          path="/posts/new"
-          element={<PostForm onAddPost={handleAddPost} />}
+          path="/edit/:id"
+          element={<PostForm onSave={handleUpdatePost} isEditing={true} posts={posts} />}
         />
       </Routes>
     </Router>
